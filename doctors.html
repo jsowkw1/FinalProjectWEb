@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctors - MedInfoSys</title>
+  <link rel="icon" href="Mylogo.png" type="image/png">
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .card {
+      transition: all 0.3s ease-in-out;
+      border: none;
+      border-radius: 15px;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    .doctor-photo {
+      height: 260px;
+      object-fit: cover;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+    }
+  </style>
+</head>
+<body><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="Mylogo.png" alt="MedInfoSys Logo" width="40" height="40" class="me-2 rounded-circle">
+      <span class="fw-bold text-primary">MedInfoSys</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <button id="theme-toggle" class="theme-btn">🌙</button>
+        <li class="nav-item">
+          <button class="btn btn-outline-primary ms-3" data-bs-toggle="modal" data-bs-target="#authModal" id="loginBtn">
+            Login
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title" id="authModalLabel">User Authentication</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="nav nav-tabs mb-3" id="authTabs">
+          <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#loginTab">Login</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#registerTab">Sign Up</a></li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="loginTab">
+            <form id="loginForm">
+              <div class="mb-3">
+                <label>Email:</label>
+                <input type="email" class="form-control" id="loginEmail" required>
+              </div>
+              <div class="mb-3">
+                <label>Password:</label>
+                <input type="password" class="form-control" id="loginPassword" required>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+          </div>
+
+          <div class="tab-pane fade" id="registerTab">
+            <form id="registerForm">
+              <div class="mb-3">
+                <label>Full Name:</label>
+                <input type="text" class="form-control" id="regName" required>
+              </div>
+              <div class="mb-3">
+                <label>Email:</label>
+                <input type="email" class="form-control" id="regEmail" required>
+              </div>
+              <div class="mb-3">
+                <label>Password:</label>
+                <input type="password" class="form-control" id="regPassword" required>
+              </div>
+              <select class="form-select mb-3" id="regRole">
+                <option value="patient">Patient</option>
+                <option value="doctor">Doctor</option>
+                <option value="admin">Administrator</option>
+              </select>
+              <button type="submit" class="btn btn-success w-100">Register</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Doctors Section -->
+  <div class="container mt-5 pt-5">
+    <h2 class="text-center text-primary fw-bold mb-4">Our Medical Experts</h2>
+
+    <!-- Search bar -->
+    <div class="text-center mb-4">
+      <input 
+        type="text" 
+        id="doctorSearch" 
+        class="form-control mx-auto" 
+        placeholder="Search doctor by name or specialty..." 
+        style="max-width: 400px;"
+      >
+    </div>
+
+    <!-- Doctor cards -->
+    <div class="row g-4" id="doctorList">
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc3.JPG" class="card-img-top doctor-photo" alt="Doctor 1">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Aigerim Zhumabay</h5>
+            <p class="card-text text-muted">Cardiologist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Aigerim Zhumabay">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc2.jpeg" class="card-img-top doctor-photo" alt="Doctor 2">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Daniyar Kenzhe</h5>
+            <p class="card-text text-muted">Neurologist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Daniyar Kenzhe">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc1.jpeg" class="card-img-top doctor-photo" alt="Doctor 3">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Zhanar Suleimen</h5>
+            <p class="card-text text-muted">Pediatrician</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Zhanar Suleimen">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc6.JPG" class="card-img-top doctor-photo" alt="Doctor 4">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Alina Sarsembayeva</h5>
+            <p class="card-text text-muted">Dermatologist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Alina Sarsembayeva">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc4.jpeg" class="card-img-top doctor-photo" alt="Doctor 5">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Ruslan Tleubay</h5>
+            <p class="card-text text-muted">Orthopedic Surgeon</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Ruslan Tleubay">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc5.JPG" class="card-img-top doctor-photo" alt="Doctor 6">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Amina Rakhim</h5>
+            <p class="card-text text-muted">Endocrinologist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Amina Rakhim">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc7.jpeg" class="card-img-top doctor-photo" alt="Doctor 7">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Murat Kaliev</h5>
+            <p class="card-text text-muted">Oncologist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Murat Kaliev">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc8.jpeg" class="card-img-top doctor-photo" alt="Doctor 8">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Gulmira Bekova</h5>
+            <p class="card-text text-muted">Gynecologist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Gulmira Bekova">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc9.JPG" class="card-img-top doctor-photo" alt="Doctor 9">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Nurzhan Aitbek</h5>
+            <p class="card-text text-muted">Urologist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Nurzhan Aitbek">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc10.jpeg" class="card-img-top doctor-photo" alt="Doctor 10">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Aigerim Sapar</h5>
+            <p class="card-text text-muted">Ophthalmologist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Aigerim Sapar">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc11.jpeg" class="card-img-top doctor-photo" alt="Doctor 11">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Timur Seidakhmet</h5>
+            <p class="card-text text-muted">Surgeon</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Timur Seidakhmet">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc13.JPG" class="card-img-top doctor-photo" alt="Doctor 12">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Aliya Zhaken</h5>
+            <p class="card-text text-muted">Psychiatrist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Aliya Zhaken">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc12.jpeg" class="card-img-top doctor-photo" alt="Doctor 13">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Serik Amanov</h5>
+            <p class="card-text text-muted">Dentist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Serik Amanov">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc14.jpeg" class="card-img-top doctor-photo" alt="Doctor 14">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Aisulu Tursyn</h5>
+            <p class="card-text text-muted">Nutritionist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Aisulu Tursyn">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center shadow-sm">
+          <img src="doc15.jpeg" class="card-img-top doctor-photo" alt="Doctor 15">
+          <div class="card-body">
+            <h5 class="card-title">Dr. Yerzhan Kairat</h5>
+            <p class="card-text text-muted">Radiologist</p>
+            <button class="btn btn-outline-primary book-btn" data-doctor="Dr. Yerzhan Kairat">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  
+   <div class="modal fade" id="bookingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-3">
+        <div class="modal-header">
+          <h5 class="modal-title">Book Appointment</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="appointmentForm">
+            <div class="mb-3">
+              <label class="form-label">Doctor</label>
+              <input type="text" id="selectedDoctor" class="form-control" readonly>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Your Full Name</label>
+              <input type="text" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Preferred Date</label>
+              <input type="date" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Preferred Time</label>
+              <input type="time" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Confirm Booking</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Footer -->
+  <footer class="footer bg-light text-center py-3 mt-5">
+    <p class="mb-0">© 2025 Medical Information System | All rights reserved</p>
+  </footer>
+
+  <!-- Bootstrap -->
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Working search script -->
+   <script>
+    $(document).ready(function () {
+      // Search function
+      $("#doctorSearch").on("input", function () {
+        const query = $(this).val().toLowerCase();
+
+        $("#doctorList .col-md-4").each(function () {
+          const name = $(this).find(".card-title").text().toLowerCase();
+          const specialty = $(this).find(".card-text").text().toLowerCase();
+
+          if (name.includes(query) || specialty.includes(query)) {
+            $(this).fadeIn(200);
+          } else {
+            $(this).fadeOut(200);
+          }
+        });
+      });
+
+      // Booking modal logic
+      $(".book-btn").click(function () {
+        const doctorName = $(this).data("doctor");
+        $("#selectedDoctor").val(doctorName);
+        const modal = new bootstrap.Modal(document.getElementById("bookingModal"));
+        modal.show();
+      });
+
+      // Form submit simulation
+      $("#appointmentForm").submit(function (e) {
+        e.preventDefault();
+        alert("Your appointment request has been submitted successfully!");
+        const modalEl = document.getElementById("bookingModal");
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        modal.hide();
+        this.reset();
+      });
+    });
+  </script>
+  <script>
+  const registerForm = document.getElementById("registerForm");
+  const loginForm = document.getElementById("loginForm");
+  const loginBtn = document.getElementById("loginBtn");
+
+  if (registerForm && loginForm && loginBtn) {
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = {
+        name: document.getElementById("regName").value,
+        email: document.getElementById("regEmail").value,
+        password: document.getElementById("regPassword").value,
+        role: document.getElementById("regRole").value
+      };
+      localStorage.setItem(user.email, JSON.stringify(user));
+      alert("Registration successful! You can now log in.");
+      registerForm.reset();
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+      const userData = localStorage.getItem(email);
+
+      if (userData) {
+        const user = JSON.parse(userData);
+        if (user.password === password) {
+          alert(`Welcome, ${user.name}!`);
+          loginBtn.textContent = `Logout (${user.name})`;
+          loginBtn.classList.remove("btn-outline-primary");
+          loginBtn.classList.add("btn-danger");
+          loginBtn.removeAttribute("data-bs-toggle");
+          loginBtn.removeAttribute("data-bs-target");
+          localStorage.setItem("loggedUser", email);
+          document.querySelector(".btn-close").click();
+
+          loginBtn.onclick = () => {
+            localStorage.removeItem("loggedUser");
+            location.reload();
+          };
+        } else {
+          alert("Incorrect password!");
+        }
+      } else {
+        alert("User not found!");
+      }
+    });
+
+    const loggedUserEmail = localStorage.getItem("loggedUser");
+    if (loggedUserEmail) {
+      const user = JSON.parse(localStorage.getItem(loggedUserEmail));
+      loginBtn.textContent = `Logout (${user.name})`;
+      loginBtn.classList.remove("btn-outline-primary");
+      loginBtn.classList.add("btn-danger");
+      loginBtn.removeAttribute("data-bs-toggle");
+      loginBtn.removeAttribute("data-bs-target");
+      loginBtn.onclick = () => {
+        localStorage.removeItem("loggedUser");
+        location.reload();
+      };
+    }
+  }
+  const currentPath = window.location.pathname.split("/").pop(); 
+  const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+
+  navLinks.forEach(link => {
+    const linkPath = link.getAttribute("href");
+    if(linkPath === currentPath) {
+      link.classList.add("active"); 
+    } else {
+      link.classList.remove("active");
+    }
+  });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
